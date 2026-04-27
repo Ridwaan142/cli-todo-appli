@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Todo App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📝 Todo App</h1>
+            <p class="date-time" id="dateTime"></p>
+        </header>
+
+        <!-- Alerts Section -->
+        <div id="overdue-alert" class="alert alert-warning" style="display: none;">
+            <strong>⚠️ Overdue Tasks:</strong>
+            <span id="overdue-count">0</span> task(s) are overdue
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar with Controls -->
+            <aside class="sidebar">
+                <div class="input-section">
+                    <h3>Add New Task</h3>
+                    <input type="text" id="taskInput" placeholder="Task description..." class="task-input">
+                    
+                    <div class="form-group">
+                        <label>Priority:</label>
+                        <select id="prioritySelect" class="form-control">
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Category:</label>
+                        <select id="categorySelect" class="form-control">
+                            <option value="General">General</option>
+                            <option value="Work">Work</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Health">Health</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Deadline:</label>
+                        <input type="date" id="deadlineInput" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Recurring:</label>
+                        <select id="recurringSelect" class="form-control">
+                            <option value="none">None</option>
+                            <option value="daily">Daily</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="monthly">Monthly</option>
+                        </select>
+                    </div>
+
+                    <button id="addBtn" class="btn btn-primary">Add Task</button>
+                </div>
+
+                <!-- Filters and Sort -->
+                <div class="filters-section">
+                    <h3>Controls</h3>
+                    
+                    <div class="form-group">
+                        <label>Search Tasks:</label>
+                        <input type="text" id="searchInput" placeholder="Search by keyword..." class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Sort By:</label>
+                        <select id="sortSelect" class="form-control">
+                            <option value="default">Default</option>
+                            <option value="deadline">Deadline (Earliest)</option>
+                            <option value="category">Category (A-Z)</option>
+                            <option value="status-undone">Status (Undone First)</option>
+                            <option value="status-done">Status (Done First)</option>
+                            <option value="priority">Priority (High → Low)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Filter by Category:</label>
+                        <select id="categoryFilter" class="form-control">
+                            <option value="">All Categories</option>
+                            <option value="General">General</option>
+                            <option value="Work">Work</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Health">Health</option>
+                        </select>
+                    </div>
+
+                    <button id="clearAllBtn" class="btn btn-danger">Clear All Tasks</button>
+                </div>
+            </aside>
+
+            <!-- Task List -->
+            <main class="task-section">
+                <div class="task-stats">
+                    <div class="stat">
+                        <span class="stat-label">Total:</span>
+                        <span class="stat-value" id="totalTasks">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Completed:</span>
+                        <span class="stat-value" id="completedTasks">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Pending:</span>
+                        <span class="stat-value" id="pendingTasks">0</span>
+                    </div>
+                </div>
+
+                <div id="taskList" class="task-list">
+                    <p class="empty-state">No tasks yet. Add one to get started!</p>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
